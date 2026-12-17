@@ -1,0 +1,4 @@
+-Wall 
+-Wextra 
+-MMD 
+-O3
