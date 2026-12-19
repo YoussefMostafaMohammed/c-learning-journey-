@@ -1,47 +1,25 @@
 #include <stdio.h>
 #include <stdint.h>
+#include "flt.h"
 int main()
-{
-  uint32_t u=1;
-  size_t size_u=sizeof u;
-  printf("sizeof uint32_t = %zu (%zu bits)\n",size_u,size_u*8);
-  printf("u: %u\n",u);
-  for(size_t i=0;i<32;++i){
-    size_t bit_idx = 31-i;
-    uint32_t u_bit = (u>>bit_idx) & 1u;
-    printf("%u",u_bit);
-  }
-  printf("\n");
+{ 
+  Bits bits;
+  float floats_list[] = {1.0f, 2.0f, 4.0f, 8.0f, 16.0f, 32.0f};
+  for(size_t i =0; i< sizeof(floats_list) / sizeof(float); i++)
+    float_print_bits(floats_list[i]);
 
-  // doing the same thing with float won't work as you can't do bit manibulation on floats
-  float f = 0.1f;
-  size_t size_f=sizeof f;
-  printf("sizeof float = %zu (%zu bits)\n",size_f,size_f*8);
-  printf("f: %.32f\n",f);
-  //for(size_t i=0;i<32;++i){
-  // size_t bit_idx = 31-i;
-  //  uint32_t f_bit = (f>>bit_idx) & 1u;
-  //printf("%u",f_bit);
-  //}
-  //printf("\n");
+  printf("\n\n");
+  // print 70.25
+  bits.u=0b01000010100011001000000000000000;
+  float_print_bits(bits.f);
   
-
-  // we can use pointers to point to the place where the float is located
-  float *fp =&f;
-  printf("fp= %p\n",fp);
-  uint32_t *up= (uint32_t*) fp;
-  printf("up= %p\n",up);
-  u=(uint32_t)up;
-  for(size_t i=0;i<32;++i){
-    size_t bit_idx = 31-i;
-    uint32_t u_bit = (u>>bit_idx) & 1u;
-    printf("%u",u_bit);
-  }
-  printf("\n");
-
+  // print 4.20
+  bits.u=0b01000000100001101000000000000000;
+  float_print_bits(bits.f);
  
-  
-  
-
+  // print 420
+  bits.u=0b01000011110100100000000000000000;
+  float_print_bits(bits.f);
+ 
   return 0;
 }
